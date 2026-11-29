@@ -20,6 +20,9 @@ parts/               one file per part
   effector_plate.scad  laser cut
 assembly/            assemblies; effector_reference.scad places the original
                      effector-group STLs (target for the rebuild)
+vitamins/            bought parts as dimensioned envelopes: FluxHeat V6 + ALPS
+                     hotend, NEMA8, worm drive (axle, bearings, wheel, drive
+                     gear, worm), 20 mm fans
 export/              generated SVG/DXF for laser cutting, STL for printing
 reference/           original Tinkercad exports, kept for comparison
   effector_group/      hotend mount, extruder housing + lever, NEMA8 holder,

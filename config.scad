@@ -84,3 +84,66 @@ effector_acc_r1          = 28.807;       // 3x on tower directions
 effector_acc_r2          = 33.71;        // 6x, 3 mirrored pairs
 effector_acc_r2_spread   = 28.725;       //   +/- deg from tip direction
 effector_acc_hole_d      = 3;
+
+// =============================================================================
+// Effector group — measured from the Tinkercad exports (step 2) and vendor data
+// Machine frame: nozzle axis at X0 Y0; Z0 = underside of the effector plate.
+// [m] measured from your files   [v] vendor drawing   [?] guess, please confirm
+// =============================================================================
+filament_d               = 1.75;
+
+// ------------------------------------------------------- hotend mount -------
+hotend_mount_top_z       = 38;           // [m] extruder-bottom sits here
+hotend_mount_under_z     = 32;           // [m] ALPS ring bolts to this face
+hotend_stack_hole_r      = 8;            // [m] 4x M3 on r8 (=11.3 square @45°)
+
+// ------------------------------- hotend: Mellow FluxHeat V6 + ALPS sensor ----
+alps_d                   = 22.3;         // [v]
+alps_h                   = 8;            // [v]
+alps_hole_square         = 11.3;         // [v] 4 holes; hotend uses 2, extruder 2
+hotend_len               = 52.4;         // [v] heatsink top -> nozzle tip
+heatsink_d               = 22.3;         // [v]
+heatsink_h               = 16.5;         // [v] scaled from drawing
+heater_gap               = 4.3;          // [v] scaled: heatsink -> sock top
+sock_w                   = 16;           // [v]
+sock_d                   = 19;           // [?] depth not on the drawing
+sock_h                   = 29.4;         // [v] scaled, sock top -> nozzle tip
+nozzle_tip_z = hotend_mount_under_z - alps_h - hotend_len;   // = -28.4
+
+// ------------------------------------------------ extruder drivetrain -------
+// housing split plane / drive axle along Y, 4.25 mm beside the filament
+extruder_split_z         = 50.9;         // [m]
+drive_axle_x             = 4.25;         // [m]
+drive_axle_d             = 5;            // [m] matches gear 5 mm bore
+drive_axle_y             = [-15.9, 24.4];// [m] housing length
+bearing_od               = 9;            // [m] pocket 9.2 -> MR95ZZ 5x9x3 [?]
+bearing_w                = 3;            // [m] pocket ~3
+bearing_y                = [-13.5, 21.8];// [m] pocket centres
+drive_gear_od            = 9;            // [?] MK8-style
+drive_gear_len           = 11;           // [?]
+drive_gear_y             = 0;            // on the filament axis
+
+// worm set: 0.5 module, 30T brass wheel (5 mm bore), steel worm (4 mm bore)
+worm_module              = 0.5;
+worm_wheel_teeth         = 30;           // ratio 30:1 with a single-start worm
+worm_wheel_w             = 4;            // [?] face width
+motor_xy                 = [16.13, 8.9]; // [m] NEMA8 axis
+worm_center_dist         = motor_xy[0] - drive_axle_x;           // 11.88
+worm_pitch_d = 2 * worm_center_dist - worm_module * worm_wheel_teeth; // 8.76
+worm_len                 = 10;           // [?]
+
+// NEMA8 motor, shaft down into the housing
+motor_holder_flange_t    = 4;            // [m]
+motor_face_z = hotend_mount_top_z + 24.4 + motor_holder_flange_t; // 66.4 [m]
+nema8_size               = 20;
+nema8_len                = 38;           // [?] body length
+nema8_boss_d             = 16;
+nema8_shaft_d            = 4;
+// shaft must reach the worm centre at extruder_split_z:
+nema8_shaft_needed = motor_face_z - extruder_split_z + worm_len / 2;  // ~20.5
+
+// motor cooling: 2x 20x20x6 fans stacked in front of the motor (-Y side)
+motor_fan_size           = 20;
+motor_fan_t              = 6;
+motor_fan_y              = -7.6;         // [m] centre of the 6 mm thickness
+motor_fan_z              = [76.4, 96.4]; // [m] from the holder screw holes
