@@ -10,8 +10,11 @@ module worm_drive() {
             cylinder(d = worm_module * (worm_wheel_teeth + 2), h = worm_wheel_w);
         color("darkgoldenrod") translate([0, 0, drive_gear_y - drive_gear_len / 2]) cylinder(d = drive_gear_od, h = drive_gear_len);
     }
-    color("lightgray") translate([motor_xy[0], motor_xy[1], extruder_split_z - worm_len / 2])
-        cylinder(d = worm_pitch_d + 2 * worm_module, h = worm_len);
+    // worm: threads at the bottom, set-screw hub on the motor shaft above
+    translate([motor_xy[0], motor_xy[1], worm_top_z - worm_len]) {
+        color("lightgray") cylinder(d = worm_od, h = worm_thread_len);
+        color("silver") cylinder(d = worm_hub_d, h = worm_len);
+    }
     // filament
     color("red") translate([0, 0, nozzle_tip_z]) cylinder(d = filament_d, h = motor_face_z - nozzle_tip_z);
 }

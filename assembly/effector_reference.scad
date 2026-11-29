@@ -39,11 +39,15 @@ module effector_group_reference() translate([0, 10, 0]) if (show_printed) {
 // bought parts, machine frame (config.scad)
 module effector_group_vitamins() {
     translate([0, 0, hotend_mount_under_z]) fluxheat_v6_alps();
-    translate([motor_xy[0], motor_xy[1], motor_face_z]) nema8(shaft = nema8_shaft_needed);
+    translate([motor_xy[0], motor_xy[1], motor_face_z]) nema8();
     worm_drive();
     for (z = motor_fan_z) translate([motor_xy[0], motor_fan_y, z]) rotate([-90, 0, 0])
         axial_fan(motor_fan_size, motor_fan_t);
 }
+
+echo(str("worm centre distance: design ", worm_center_dist, " / ideal ", worm_center_dist_ideal,
+          ";  worm thread zone ", worm_top_z - worm_len, "..", worm_top_z - worm_len + worm_thread_len,
+          " must contain axle z ", extruder_split_z));
 
 effector_group_reference();
 if (show_vitamins) effector_group_vitamins();

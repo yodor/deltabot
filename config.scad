@@ -119,28 +119,40 @@ drive_axle_y             = [-15.9, 24.4];// [m] housing length
 bearing_od               = 9;            // [m] pocket 9.2 -> MR95ZZ 5x9x3 [?]
 bearing_w                = 3;            // [m] pocket ~3
 bearing_y                = [-13.5, 21.8];// [m] pocket centres
-drive_gear_od            = 9;            // [?] MK8-style
+// dual-drive BMG-style gears (1.75/5.0); planned swap to the Mellow RNC
+// "DDG" basic kit (Sherpa Mini type, same BMG geometry)
+drive_gear_od            = 9;            // [?] measure when the kit arrives
 drive_gear_len           = 11;           // [?]
 drive_gear_y             = 0;            // on the filament axis
+drive_gear_eff_d         = 7.3;          // [v] typical BMG hob; 4.25 axle offset agrees
 
 // worm set: 0.5 module, 30T brass wheel (5 mm bore), steel worm (4 mm bore)
 worm_module              = 0.5;
 worm_wheel_teeth         = 30;           // ratio 30:1 with a single-start worm
 worm_wheel_w             = 4;            // [?] face width
-motor_xy                 = [16.13, 8.9]; // [m] NEMA8 axis
-worm_center_dist         = motor_xy[0] - drive_axle_x;           // 11.88
-worm_pitch_d = 2 * worm_center_dist - worm_module * worm_wheel_teeth; // 8.76
-worm_len                 = 10;           // [?]
+worm_od                  = 10;           // [m] calipers
+worm_len                 = 20;           // [m] total, threads + set-screw hub
+worm_thread_len          = 8.5;          // [m] calipers
+worm_hub_d               = 8;            // [?]
+worm_pitch_d             = worm_od - 2 * worm_module;              // 9.0
+worm_center_dist_ideal   = (worm_pitch_d + worm_module * worm_wheel_teeth) / 2;  // 12.0
+motor_xy                 = [16.13, 8.9]; // [m] NEMA8 axis in the current housing
+worm_center_dist         = motor_xy[0] - drive_axle_x;           // 11.88 (0.12 tight)
 
-// NEMA8 motor, shaft down into the housing
+// NEMA8 motor: StepperOnline 8HS15-0604S, shaft down into the housing
+// 0.6 A, 11 ohm, 5.5 mH, 0.04 Nm holding; driven from 48 V
 motor_holder_flange_t    = 4;            // [m]
 motor_face_z = hotend_mount_top_z + 24.4 + motor_holder_flange_t; // 66.4 [m]
-nema8_size               = 20;
-nema8_len                = 38;           // [?] body length
-nema8_boss_d             = 16;
-nema8_shaft_d            = 4;
-// shaft must reach the worm centre at extruder_split_z:
-nema8_shaft_needed = motor_face_z - extruder_split_z + worm_len / 2;  // ~20.5
+nema8_size               = 20.3;         // [v] max
+nema8_len                = 39.3;         // [v] max -> top at z 105.7 (holder top 106.4)
+nema8_hole_spacing       = 15.4;         // [v] 4x M2, 2.5 deep. Printed parts use 15.0!
+nema8_boss_d             = 16;           // [v]
+nema8_boss_h             = 1.5;          // [v]
+nema8_shaft_d            = 4;            // [v] D-flat 3.5, 7 long
+nema8_shaft_len          = 10;           // [v] +/-1
+// worm hangs from the shaft: hub (set screws) at top, threads below
+worm_top_z               = motor_face_z - 0.5;
+worm_thread_mid_z        = worm_top_z - worm_len + worm_thread_len / 2; // ~50.15, mesh at 50.9
 
 // motor cooling: 2x 20x20x6 fans stacked in front of the motor (-Y side)
 motor_fan_size           = 20;
