@@ -1,6 +1,12 @@
 # deltabot
 
-Custom Kossel-style linear-rail delta printer (Klipper). Parametric OpenSCAD
+Custom Kossel-style linear-rail delta printer (Klipper), a.k.a. rk-delta.
+
+Four levels, separated by three identical laser-cut frame plates:
+0 feet (below plate 1) · 1 PSU, relay, IEC inlet, DC converter, fan
+(plates 1–2) · 2 print volume: bed, carriages, endstops, effector
+(plates 2–3) · 3 electronics: MCU, motors, fan converters (above plate 3).
+The plates are clamped by M8 bolts through the 8 mm holes. Parametric OpenSCAD
 source for the printed and laser-cut parts, consolidated from the original
 Tinkercad projects.
 
@@ -12,8 +18,13 @@ lib/util.scad        small 2D helpers (polar placement, rounding, tongues)
 parts/               one file per part
   frame_plate.scad     laser cut, 3x (bottom pair + top)
   effector_plate.scad  laser cut
+assembly/            assemblies; effector_reference.scad places the original
+                     effector-group STLs (target for the rebuild)
 export/              generated SVG/DXF for laser cutting, STL for printing
 reference/           original Tinkercad exports, kept for comparison
+  effector_group/      hotend mount, extruder housing + lever, NEMA8 holder,
+                       fan ducts (fan_duct_ring_original.scad: CC BY-SA 3.0,
+                       from the Delta Smart Effector parametric duct)
 tools/               compare/overlay scripts used by `make check`
 render/              preview images
 ```
