@@ -180,3 +180,48 @@ effector_joint_z         = effector_t + ball_offset;  // 11.4, balls on the top 
 print_radius             = 160;          // Klipper (deliberately large)
 bed_size                 = 235;          // square bed, offset to the front
 bed_center_y             = -13;          // [?] from mesh_origin; mesh x +-100, y -113..87
+
+// =============================================================================
+// Extruder v2: NEMA8 hanging below, front position (step 8)
+// =============================================================================
+xv2_axle_z           = 61.0;             // drive axle / housing split (was 50.9)
+xv2_raise            = xv2_axle_z - extruder_split_z;      // 10.1, lever + bracket move by this
+xv2_motor_xy         = [drive_axle_x + worm_center_dist_ideal, -20.75];   // [16.25, -20.75]
+xv2_motor_face_z     = xv2_axle_z - (worm_len - worm_thread_len / 2) - 0.5; // 44.75, face up
+xv2_bearing_y        = [8.5, -26.5];     // axle bearings (5x9x3)
+xv2_wheel_hub_l      = 8;                // [m] 13 total - 5 teeth
+xv2_wheel_od         = worm_module * (worm_wheel_teeth + 2);   // 16
+xv2_y                = [-29.5, 11.5];    // main body length along the axle
+xv2_x                = [-12, 16];
+xv2_top_z            = xv2_axle_z + 11.5;                   // 72.5
+xv2_base_z           = hotend_mount_top_z;                  // 38, sits on the platform
+xv2_base_y_min       = -9.5;             // below this the body starts at the motor face
+xv2_flange           = 23;               // square around the motor axis
+xv2_lever_slot_x     = [-4.8, -6.9];     // lever cut-out: bottom half / top half
+xv2_gear_cavity_d    = 12.5;
+xv2_gear_cavity_y    = 6.5;              // +/- around the filament
+xv2_filament_d       = 2.0;              // constrained path
+xv2_ptfe_d           = 4.1;              // inlet at the top
+xv2_halves_bolts     = [[13.5, 9.5], [-2.5, 9.5], [11, -27.5], [-3, -27.5], [24.5, -20.75]];
+xv2_base_bolts       = [[-10.5, 10], [13, 8], [12, -8.5]];  // from under the platform
+m3_clear             = 3.3;
+m3_insert_d          = 4.0;              // heat-set insert hole
+m3_insert_l          = 6;
+m3_head_d            = 6;
+m2_clear             = 2.4;
+m2_head_d            = 4.2;
+
+// hotend mount v2: platform at the ALPS ring, three legs
+hmv2_platform_t      = hotend_mount_top_z - hotend_mount_under_z;  // 6
+hmv2_legs            = [                  // effector holes the legs bolt to
+    [effector_tongue_r * cos(90),  effector_tongue_r * sin(90)],   // tongue, tapped M3
+    [effector_tongue_r * cos(210), effector_tongue_r * sin(210)],  // tongue, tapped M3
+    // !! leg 3 is hit by a tower-B arm over ~24% of the bed: position to be decided
+    [effector_acc_r2 * cos(30 - effector_acc_r2_spread),
+     effector_acc_r2 * sin(30 - effector_acc_r2_spread)]           // accessory hole (33.7, 0.75)
+];
+hmv2_leg_d           = 8.5;
+hmv2_foot_d          = 12;
+hmv2_foot_h          = 6;
+hmv2_pad_r           = 6.5;              // platform around each leg top
+hmv2_center_r        = 14;

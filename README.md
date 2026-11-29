@@ -18,6 +18,8 @@ lib/util.scad        small 2D helpers (polar placement, rounding, tongues)
 parts/               one file per part
   frame_plate.scad     laser cut, 3x (bottom pair + top)
   effector_plate.scad  laser cut
+  extruder_v2.scad     WIP: worm extruder with the NEMA8 hanging below (ASA)
+  hotend_mount_v2.scad WIP: platform for FluxHeat V6 + ALPS, three legs
 assembly/            assemblies; effector_reference.scad places the original
                      effector-group STLs (target for the rebuild);
                      motor_down_study.scad: Customizer sliders for hanging
@@ -34,7 +36,8 @@ reference/           original Tinkercad exports, kept for comparison
                        from the Delta Smart Effector parametric duct)
 tools/               compare/overlay scripts used by `make check`;
                      arm_clearance.py: sweeps the six arms over the print disk
-                     and reports how close they come to a box on the effector
+                     and reports how close they come to a box or real STLs
+                     (--stl) on the effector
 render/              preview images
 ```
 
