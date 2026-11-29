@@ -140,12 +140,13 @@ motor_xy                 = [16.13, 8.9]; // [m] NEMA8 axis in the current housin
 worm_center_dist         = motor_xy[0] - drive_axle_x;           // 11.88 (0.12 tight)
 
 // NEMA8 motor: StepperOnline 8HS15-0604S, shaft down into the housing
-// 0.6 A, 11 ohm, 5.5 mH, 0.04 Nm holding; driven from 48 V
+// 0.6 A, 11 ohm, 5.5 mH, 0.04 Nm holding; BIQU TMC5160 at 48 V
+// worm: single start (30:1); wheel teeth are helical to match the worm lead
 motor_holder_flange_t    = 4;            // [m]
 motor_face_z = hotend_mount_top_z + 24.4 + motor_holder_flange_t; // 66.4 [m]
 nema8_size               = 20.3;         // [v] max
 nema8_len                = 39.3;         // [v] max -> top at z 105.7 (holder top 106.4)
-nema8_hole_spacing       = 15.4;         // [v] 4x M2, 2.5 deep. Printed parts use 15.0!
+nema8_hole_spacing       = 15.0;         // [m] works on the real motor (datasheet says 15.4)
 nema8_boss_d             = 16;           // [v]
 nema8_boss_h             = 1.5;          // [v]
 nema8_shaft_d            = 4;            // [v] D-flat 3.5, 7 long

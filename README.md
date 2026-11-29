@@ -19,7 +19,9 @@ parts/               one file per part
   frame_plate.scad     laser cut, 3x (bottom pair + top)
   effector_plate.scad  laser cut
 assembly/            assemblies; effector_reference.scad places the original
-                     effector-group STLs (target for the rebuild)
+                     effector-group STLs (target for the rebuild);
+                     motor_down_study.scad: Customizer sliders for hanging
+                     the extruder motor below the housing
 vitamins/            bought parts as dimensioned envelopes: FluxHeat V6 + ALPS
                      hotend, NEMA8, worm drive (axle, bearings, wheel, drive
                      gear, worm), 20 mm fans
