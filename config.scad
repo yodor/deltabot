@@ -160,3 +160,14 @@ motor_fan_size           = 20;
 motor_fan_t              = 6;
 motor_fan_y              = -7.6;         // [m] centre of the 6 mm thickness
 motor_fan_z              = [76.4, 96.4]; // [m] from the holder screw holes
+
+// ------------------------------------------------------- arms / carriage ----
+// Haydn Huntley MagBallArms
+arm_length               = 288.15;       // [v] ball centre to ball centre
+arm_r                    = 6;            // [?] incl. magnet cups — please measure
+carriage_joint_spacing   = 70;           // [m] carriage holes x -45 / +25
+carriage_plate_t         = 7;            // [m] belt clamp adds 2 more on the outer face
+carriage_block_holes     = [25, 20];     // [m] across x along the rail (MGN15C?)
+delta_radius             = 128;          // [?] Klipper value wanted
+effector_joint_z         = 9;            // [?] ball centre above effector underside
+print_radius             = 130;          // 260 mm round bed (now 235x235, y <= ~100)

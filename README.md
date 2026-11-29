@@ -27,10 +27,14 @@ vitamins/            bought parts as dimensioned envelopes: FluxHeat V6 + ALPS
                      gear, worm), 20 mm fans
 export/              generated SVG/DXF for laser cutting, STL for printing
 reference/           original Tinkercad exports, kept for comparison
+  level1/, level2/     corner brackets (tower-local: axis at 192.5,14, +X inward),
+                       carriage, pulley holder, endstop mount
   effector_group/      hotend mount, extruder housing + lever, NEMA8 holder,
                        fan ducts (fan_duct_ring_original.scad: CC BY-SA 3.0,
                        from the Delta Smart Effector parametric duct)
-tools/               compare/overlay scripts used by `make check`
+tools/               compare/overlay scripts used by `make check`;
+                     arm_clearance.py: sweeps the six arms over the print disk
+                     and reports how close they come to a box on the effector
 render/              preview images
 ```
 
