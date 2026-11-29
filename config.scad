@@ -162,12 +162,21 @@ motor_fan_y              = -7.6;         // [m] centre of the 6 mm thickness
 motor_fan_z              = [76.4, 96.4]; // [m] from the holder screw holes
 
 // ------------------------------------------------------- arms / carriage ----
-// Haydn Huntley MagBallArms
+// Haydn Huntley MagBallArms; values from printer.cfg (Klipper, calibrated)
 arm_length               = 288.15;       // [v] ball centre to ball centre
-arm_r                    = 6;            // [?] incl. magnet cups — please measure
+arm_rod_d                = 6;            // [m] carbon rod
+arm_cup_d                = 12;           // [m] magnet cup
+arm_cup_len              = 36;           // [m]
+ball_d                   = 9.55;         // [m] steel ball
+ball_offset              = 7.375;        // [m] ball centre from its mounting face
 carriage_joint_spacing   = 70;           // [m] carriage holes x -45 / +25
 carriage_plate_t         = 7;            // [m] belt clamp adds 2 more on the outer face
-carriage_block_holes     = [25, 20];     // [m] across x along the rail (MGN15C?)
-delta_radius             = 128;          // [?] Klipper value wanted
-effector_joint_z         = 9;            // [?] ball centre above effector underside
-print_radius             = 130;          // 260 mm round bed (now 235x235, y <= ~100)
+carriage_block_holes     = [25, 20];     // [m] across x along the rail
+rail_block_h             = 16;           // [v] MGN15 rail + block height
+delta_radius             = 125.04;       // [v] Klipper; geometry gives 125.4:
+//   193.5 - 10 (2020 face) - 16 (MGN15) - 7 (carriage) - 7.375 (ball) - 27.703
+tower_angles_calibrated  = [209.91, 329.96, 90]; // [v] Klipper stepper_a/b/c angle
+effector_joint_z         = effector_t + ball_offset;  // 11.4, balls on the top face [?]
+print_radius             = 160;          // Klipper (deliberately large)
+bed_size                 = 235;          // square bed, offset to the front
+bed_center_y             = -13;          // [?] from mesh_origin; mesh x +-100, y -113..87
