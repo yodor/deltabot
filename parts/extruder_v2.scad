@@ -6,7 +6,7 @@ include <../config.scad>
 
 R = "../reference/";
 module lever_ref()   translate([0, 10, xv2_raise]) import(str(R, "effector_group/extruder-lever.stl"));
-module bracket_ref() translate([0, 10, xv2_raise]) import(str(R, "effector_group/lever-bracket.stl"));
+module bracket_ref() translate([0, 10, xv2_raise]) import(str(R, "effector_group/lever-holder.stl"));
 
 mx = xv2_motor_xy[0]; my = xv2_motor_xy[1];
 

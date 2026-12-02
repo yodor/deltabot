@@ -136,8 +136,11 @@ worm_thread_len          = 8.5;          // [m] calipers
 worm_hub_d               = 8;            // [?]
 worm_pitch_d             = worm_od - 2 * worm_module;              // 9.0
 worm_center_dist_ideal   = (worm_pitch_d + worm_module * worm_wheel_teeth) / 2;  // 12.0
-motor_xy                 = [16.13, 8.9]; // [m] NEMA8 axis in the current housing
-worm_center_dist         = motor_xy[0] - drive_axle_x;           // 11.88 (0.12 tight)
+// worm <-> wheel centre distance: the knob. 11.88 is what the printed housing
+// has and what works; 12.0 is the nominal for this worm set. Motor follows.
+worm_center_dist         = 11.88;        // [m] adjustable
+motor_y                  = 8.9;          // [m] motor axis along the drive axle
+motor_xy                 = [drive_axle_x + worm_center_dist, motor_y];   // [16.13, 8.9]
 
 // NEMA8 motor: StepperOnline 8HS15-0604S, shaft down into the housing
 // 0.6 A, 11 ohm, 5.5 mH, 0.04 Nm holding; BIQU TMC5160 at 48 V
@@ -181,12 +184,20 @@ print_radius             = 160;          // Klipper (deliberately large)
 bed_size                 = 235;          // square bed, offset to the front
 bed_center_y             = -13;          // [?] from mesh_origin; mesh x +-100, y -113..87
 
+// --------------------------------------------------- lever holder ----------
+// Bolted from below to the extruder top with 2 screws; the lever's tension
+// screw (M3, along X) threads into it through a captive nut. [m], current design.
+lever_holder_screws      = [[-4.95, -11.3], [-4.95, 2.7]];  // 2.0 holes, into the holder
+lever_holder_screw_d     = 2.0;
+lever_tension_screw      = [-4.3, extruder_split_z + 14.36]; // [y, z], along X, 3.0 hole
+lever_tension_screw_d    = 3.0;
+
 // =============================================================================
 // Extruder v2: NEMA8 hanging below, front position (step 8)
 // =============================================================================
 xv2_axle_z           = 61.0;             // drive axle / housing split (was 50.9)
 xv2_raise            = xv2_axle_z - extruder_split_z;      // 10.1, lever + bracket move by this
-xv2_motor_xy         = [drive_axle_x + worm_center_dist_ideal, -20.75];   // [16.25, -20.75]
+xv2_motor_xy         = [drive_axle_x + worm_center_dist, -20.75];   // [16.13, -20.75]
 xv2_motor_face_z     = xv2_axle_z - (worm_len - worm_thread_len / 2) - 0.5; // 44.75, face up
 xv2_bearing_y        = [8.5, -26.5];     // axle bearings (5x9x3)
 xv2_wheel_hub_l      = 8;                // [m] 13 total - 5 teeth

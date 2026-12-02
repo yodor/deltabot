@@ -3,7 +3,7 @@
 // prints the clearances (negative = collision).
 //
 // Geometry rules:
-//  - the worm must sit worm_center_dist_ideal (12.0) from the drive axle, at
+//  - the worm must sit worm_center_dist (config) from the drive axle, at
 //    axle height, so the motor axis is at x = drive_axle_x +/- 12;
 //  - the worm wheel can slide along the axle, so motor Y is free;
 //  - the worm hub grips the motor shaft, threads above it, centred on the axle.
@@ -30,7 +30,7 @@ show_current_mount = true;
 /* [Hidden] */
 R      = extruder_raise;
 axle_z = extruder_split_z + R;
-mx     = drive_axle_x + motor_side * worm_center_dist_ideal;
+mx     = drive_axle_x + motor_side * worm_center_dist;
 face_z = axle_z - (worm_len - worm_thread_len / 2) - 0.5;
 bot_z  = face_z - motor_len;
 hot_z  = hotend_mount_under_z + (raise_hotend ? R : 0);

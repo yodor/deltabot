@@ -34,6 +34,6 @@ color("orange") hotend_mount_v2();
 color("royalblue") extruder_v2_bottom();
 color("deepskyblue") extruder_v2_top();
 color("crimson") translate([0, 10, xv2_raise]) import(str(R, "effector_group/extruder-lever.stl"));
-color("gold") translate([0, 10, xv2_raise]) import(str(R, "effector_group/lever-bracket.stl"));
+color("gold") translate([0, 10, xv2_raise]) import(str(R, "effector_group/lever-holder.stl"));
 worm_drive_v2();
 if (show_ducts) color("limegreen", 0.6) translate([0, 10, 0]) import(str(R, "effector_group/fanduct-hotend.stl"));

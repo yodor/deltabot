@@ -27,7 +27,7 @@ module effector_group_reference() translate([0, 10, 0]) if (show_printed) {
     ref("effector_group/extruder-bottom.stl",    "royalblue");
     ref("effector_group/extruder-top.stl",       "deepskyblue");
     ref("effector_group/extruder-lever.stl",     "crimson");
-    ref("effector_group/lever-bracket.stl",      "gold");
+    ref("effector_group/lever-holder.stl",       "gold");
     ref("effector_group/fanduct-hotend.stl",     "limegreen");
     ref("effector_group/fanduct-layers.stl",     "purple");
     // exported away from its real place: its flange (hole centre 72, 29.5,
