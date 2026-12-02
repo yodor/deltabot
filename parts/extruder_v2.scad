@@ -51,7 +51,7 @@ module xv2_cuts() {
     translate([xv2_x[0] - 1, -14.8, xv2_base_z - 1]) cube([xv2_lever_slot_x[0] - xv2_x[0] + 1, 21, xv2_axle_z - xv2_base_z + 1]);
     translate([xv2_x[0] - 1, -14.8, xv2_axle_z - 0.01]) cube([xv2_lever_slot_x[1] - xv2_x[0] + 1, 21, 20]);
     // lever pivot M3 along Y through the whole body
-    along_y(-8.5, 44.05 + xv2_raise, m3_clear, xv2_y[0] - 1, xv2_y[1] + 1);
+    along_y(lever_pivot[0], lever_pivot[1] + xv2_raise, m3_clear, xv2_y[0] - 1, xv2_y[1] + 1);
     // hotend screw heads on the platform top
     for (a = [45:90:315]) rotate(a) translate([hotend_stack_hole_r, 0, xv2_base_z - 1]) cylinder(d = m3_head_d + 1, h = 4.5);
     // base bolts: heat-set inserts from below

@@ -13,7 +13,11 @@ Tinkercad projects.
 ## Layout
 
 ```
-config.scad          all shared dimensions — parts read from here
+config.scad          all shared dimensions — parts read from here; organised as a
+                     chain of reference values (machine -> kinematics -> effector
+                     -> tool head), only PRIMARY values are free numbers
+report.scad          prints the derived values (delta_radius, heights, motor axis…)
+                     and runs the checks: `make report`
 lib/util.scad        small 2D helpers (polar placement, rounding, tongues)
 parts/               one file per part
   frame_plate.scad     laser cut, 3x (bottom pair + top)
@@ -34,7 +38,9 @@ reference/           original Tinkercad exports, kept for comparison
   effector_group/      hotend mount, extruder housing + lever, NEMA8 holder,
                        fan ducts (fan_duct_ring_original.scad: CC BY-SA 3.0,
                        from the Delta Smart Effector parametric duct)
-tools/               compare/overlay scripts used by `make check`;
+tools/               snapshot.sh + snapshot_diff.py: export everything before and
+                     after a change and prove what moved (or that nothing did);
+                     compare/overlay scripts used by `make check`;
                      arm_clearance.py: sweeps the six arms over the print disk
                      and reports how close they come to a box or real STLs
                      (--stl) on the effector
@@ -53,6 +59,15 @@ render/              preview images
 ```
 make          # export all laser parts to export/*.svg and *.dxf
 make check    # compare against the Tinkercad originals in reference/
+make report   # derived values + checks
+```
+
+Before/after a refactor:
+
+```
+tools/snapshot.sh /tmp/before      # on the old version
+tools/snapshot.sh /tmp/after       # on the new version
+python3 tools/snapshot_diff.py /tmp/before /tmp/after
 ```
 
 Requires OpenSCAD; `make check` also needs Python with numpy, shapely and matplotlib.

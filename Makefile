@@ -16,3 +16,9 @@ check: all
 	python3 tools/compare.py reference/effector_plate.svg export/effector_plate.svg 0 -10
 
 .PHONY: all check
+
+# derived values + checks from config.scad
+report:
+	$(OPENSCAD) -o report.echo report.scad && cat report.echo
+
+.PHONY: report
