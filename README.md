@@ -40,7 +40,8 @@ reference/           original Tinkercad exports, kept for comparison
                        fan ducts (fan_duct_ring_original.scad: CC BY-SA 3.0,
                        from the Delta Smart Effector parametric duct)
 tools/               reach_map.py: which bed points the nozzle reaches and what
-                     blocks the rest (rails, flat arms, belt strip), per ball offset;
+                     blocks the rest (rails, flat arms, belt, tensioner housing,
+                     carriage floor), per ball offset / bed height / tensioner;
                      bed_study.py: bed size vs frame size vs arm length — fit
                      between the towers, reachable area, flattest arm;
                      snapshot.sh + snapshot_diff.py: export everything before and
