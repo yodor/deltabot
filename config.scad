@@ -77,13 +77,15 @@ frame_tower_hole_r       = tower_ext_r - 24.15;     // 169.35
 
 // belt tensioner (bottom of each tower's travel): housing clamps the 2020 sides
 // with 2x M4, the pulley block slides inside, M4 at the bottom sets the tension.
-// Idler on an M3 shaft (radial), so the belt runs about +/-5 either side of the
-// tower centre, at r ~150-157. Heights above the top of plate 2.
+// Idler: 16T, 3 mm bore, 13 flange, 8.55 long, on a radial M3 shaft (cut bolt),
+// so the belt runs about +/-5 either side of the tower centre; belt inner side
+// 45 from the profile back (r 158.5). Pocket for the block: 24 x 16, walls 2.
+// Heights above the top of plate 2.
 tensioner_z              = 113;                     // [m] housing bottom
 tensioner_h              = 45;                      // [m]
-tensioner_depth          = 40;                      // [m] from the extrusion face toward the centre
+tensioner_depth          = 32;                      // [m] from the extrusion face toward the centre (measured on pulley-holder-housing.stl; was 40 by mistake)
 tensioner_w              = 28;                      // [m] lateral, centred on the tower
-tensioner_inner_r        = tower_ext_r - extrusion / 2 - tensioner_depth;   // 143.5
+tensioner_inner_r        = tower_ext_r - extrusion / 2 - tensioner_depth;   // 151.5
 bed_z                    = 25;                      // [m] bed surface above plate 2
 
 // side panel slots (one per edge, between towers)
