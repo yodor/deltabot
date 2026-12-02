@@ -33,6 +33,9 @@ p.add_argument("--tensioner-z", type=float, default=113.0, help="tensioner housi
 p.add_argument("--tensioner-h", type=float, default=45.0)
 p.add_argument("--tensioner-r", type=float, default=143.5, help="housing inner face radius (today)")
 p.add_argument("--tensioner-lat", type=float, default=14.0, help="housing half width")
+p.add_argument("--tensioner-body", nargs=2, type=float, metavar=("FACE_R", "LAT"),
+               help="optional stepped housing: wide body (face radius at today's frame, half width) behind a narrow "
+                    "nose given by --tensioner-r / --tensioner-lat")
 p.add_argument("--ball-above-carriage-bottom", type=float, default=13.5)
 p.add_argument("--nozzle-to-joint", type=float, default=28.4 + 11.375, help="bed surface -> effector ball centre")
 p.add_argument("--nozzle-to-effector", type=float, default=28.4, help="bed surface -> effector underside")
@@ -88,8 +91,10 @@ def classify(extra, bed_z=None):
         eff_z = bed_z + a.nozzle_to_effector                                  # effector underside above plate 2
         pieces = [(prep_poly, zl, zh) for prep_poly, zl, zh in TOOL
                   if eff_z + zh > zt0 - 1 and eff_z + zl < zt1 + 1]          # height overlaps the housing
-        housings = [affinity.rotate(box(tr, -a.tensioner_lat, R + 10, a.tensioner_lat), g, origin=(0, 0)).buffer(1.0)
-                    for g in TOW]
+        hboxes = [(tr, a.tensioner_lat)]                                       # (face radius, half width)
+        if a.tensioner_body: hboxes.append((a.tensioner_body[0] + (a.tower_r - 193.5), a.tensioner_body[1]))
+        housings = [affinity.rotate(box(fr, -hl, R + 10, hl), g, origin=(0, 0)).buffer(1.0)
+                    for g in TOW for fr, hl in hboxes]
     rails = [prep(affinity.rotate(q, g, origin=(0, 0)).buffer(2.0)) for g in TOW
              for q in (box(R - 10, -10, R + 10, 10), box(R - 20, -7.5, R - 10, 7.5))]
     xs = np.arange(a.bed[0], a.bed[1] + 1e-9, a.step); ys = np.arange(a.bed[2], a.bed[3] + 1e-9, a.step)
@@ -109,8 +114,9 @@ def classify(extra, bed_z=None):
                         z = jz + t * h                                         # arm points vs housing box
                         rad, lat = er + t * (rc - er), el + t * (sd * SP / 2 - el)
                         inz = (z >= a.tensioner_z - 6) & (z <= a.tensioner_z + a.tensioner_h + 6)
-                        dr = np.maximum(tr - rad, 0); dl = np.maximum(np.abs(lat) - a.tensioner_lat, 0)
-                        if ((np.hypot(dr, dl) - RAD < 1) & inz).any(): code = max(code, 5)
+                        for fr, hl in hboxes:
+                            dr = np.maximum(fr - rad, 0); dl = np.maximum(np.abs(lat) - hl, 0)
+                            if ((np.hypot(dr, dl) - RAD < 1) & inz).any(): code = max(code, 5)
                     if not a.no_belt:
                         rad, lat = er + t * (rc - er), el + t * (sd * SP / 2 - el)
                         dr = np.maximum(R - a.belt_inset - rad, 0)
