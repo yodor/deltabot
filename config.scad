@@ -84,7 +84,7 @@ tensioner_h              = 45;                      // [m]
 tensioner_depth          = 40;                      // [m] from the extrusion face toward the centre
 tensioner_w              = 28;                      // [m] lateral, centred on the tower
 tensioner_inner_r        = tower_ext_r - extrusion / 2 - tensioner_depth;   // 143.5
-bed_z                    = 15;                      // [?] bed surface above plate 2 — please measure
+bed_z                    = 25;                      // [m] bed surface above plate 2
 
 // side panel slots (one per edge, between towers)
 frame_panel_slot_w       = 4;                       // panel material thickness + gap
