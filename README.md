@@ -34,11 +34,14 @@ vitamins/            bought parts as dimensioned envelopes: FluxHeat V6 + ALPS
 export/              generated SVG/DXF for laser cutting, STL for printing
 reference/           original Tinkercad exports, kept for comparison
   level1/, level2/     corner brackets (tower-local: axis at 192.5,14, +X inward),
-                       carriage, pulley holder, endstop mount
+                       carriage, pulley holder, endstop mount, square bed platform
+                       (STL is turned 90° vs the machine; holes sit in the panel slots)
   effector_group/      hotend mount, extruder housing + lever, NEMA8 holder,
                        fan ducts (fan_duct_ring_original.scad: CC BY-SA 3.0,
                        from the Delta Smart Effector parametric duct)
-tools/               bed_study.py: bed size vs frame size vs arm length — fit
+tools/               reach_map.py: which bed points the nozzle reaches and what
+                     blocks the rest (rails, flat arms, belt strip), per ball offset;
+                     bed_study.py: bed size vs frame size vs arm length — fit
                      between the towers, reachable area, flattest arm;
                      snapshot.sh + snapshot_diff.py: export everything before and
                      after a change and prove what moved (or that nothing did);

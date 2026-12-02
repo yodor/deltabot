@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Reach map of the bed: which nozzle positions are reachable and what blocks the rest.
+
+Blocks: effector outline vs 2020 + MGN15 rail; flattest arm below --min-elev;
+arms (6 mm rod, 12 x 36 cups at both ends) vs the belt strip on each tower
+(radial >= --belt-r, lateral band --belt-lat, full height).
+
+  python3 tools/reach_map.py --ball-extra 0 11 --png render/reach.png
+"""
+import argparse, numpy as np
+from shapely.geometry import box
+from shapely import affinity
+from shapely.prepared import prep
+
+p = argparse.ArgumentParser()
+p.add_argument("--ball-extra", nargs="+", type=float, default=[0.0], help="extra ball standoff toward the centre")
+p.add_argument("--tower-r", type=float, default=193.5)
+p.add_argument("--arm-length", type=float, default=288.15)
+p.add_argument("--bed", nargs=4, type=float, default=[-117.5, 117.5, -121.49, 113.51], metavar=("X0", "X1", "Y0", "Y1"))
+p.add_argument("--min-elev", type=float, default=26.2)
+p.add_argument("--belt-r", type=float, default=158.5, help="belt strip starts at this radius (carriage inner face + clamp)")
+p.add_argument("--belt-lat", nargs=2, type=float, default=[-8.0, 12.0], help="belt strip lateral band (both runs)")
+p.add_argument("--no-belt", action="store_true")
+p.add_argument("--step", type=float, default=2.5)
+p.add_argument("--png")
+a = p.parse_args()
+
+TOW, SP, E, EDGE, TIP, ROUND = [210, 330, 90], 70.0, 27.703, 34.806, 50.5, 4.0
+L, R = a.arm_length, a.tower_r
+STACK = 10 + 16 + 7 + 7.375
+
+
+def outline():
+    big = 1000
+    def tri(d, angs):
+        P = box(-big, -big, big, big)
+        for g in angs: P = P.intersection(affinity.rotate(box(-big, -big, d, big), g, origin=(0, 0)))
+        return P
+    return tri(EDGE, TOW).intersection(tri(TIP, [g + 180 for g in TOW])).buffer(-ROUND).buffer(ROUND)
+
+
+EFF = outline()
+t = np.linspace(0, 1, 300)
+RAD = np.where((t * L <= 36) | (t * L >= L - 36), 6.0, 3.0)
+
+
+def classify(extra):
+    rc = R - STACK - extra
+    rails = [prep(affinity.rotate(q, g, origin=(0, 0)).buffer(2.0)) for g in TOW
+             for q in (box(R - 10, -10, R + 10, 10), box(R - 20, -7.5, R - 10, 7.5))]
+    xs = np.arange(a.bed[0], a.bed[1] + 1e-9, a.step); ys = np.arange(a.bed[2], a.bed[3] + 1e-9, a.step)
+    C = np.zeros((len(ys), len(xs)), int)
+    for j, y in enumerate(ys):
+        for i, x in enumerate(xs):
+            code = 0
+            for g in TOW:
+                u = np.array([np.cos(np.radians(g)), np.sin(np.radians(g))]); v = np.array([-u[1], u[0]])
+                for sd in (-1, 1):
+                    er, el = x * u[0] + y * u[1] + E, x * v[0] + y * v[1] + sd * SP / 2
+                    d = np.hypot(rc - er, sd * SP / 2 - el)
+                    if d >= L or np.degrees(np.arccos(d / L)) < a.min_elev: code = max(code, 1)
+                    if not a.no_belt:
+                        rad, lat = er + t * (rc - er), el + t * (sd * SP / 2 - el)
+                        dr = np.maximum(a.belt_r - rad, 0)
+                        dl = np.maximum(np.maximum(a.belt_lat[0] - lat, lat - a.belt_lat[1]), 0)
+                        if (np.hypot(dr, dl) - RAD).min() < 1: code = max(code, 2)
+            if any(o.intersects(affinity.translate(EFF, x, y)) for o in rails): code = 3
+            C[j, i] = code
+    return xs, ys, C
+
+
+names = ["reachable", "arm flatter than limit", "arm/cup touches belt strip", "effector hits rail/extrusion"]
+res = []
+for extra in a.ball_extra:
+    xs, ys, C = classify(extra)
+    res.append((extra, xs, ys, C))
+    counts = {names[k]: f"{100 * (C == k).mean():.1f}%" for k in range(4)}
+    print(f"ball offset +{extra:g} (delta_radius {R - STACK - extra - E:.1f}): {counts}")
+if a.png:
+    import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+    from matplotlib.colors import ListedColormap
+    import matplotlib.patches as mp
+    cols = ['#cfe8cf', '#f4c542', '#e0703a', '#8b1e1e']
+    fig, axs = plt.subplots(1, len(res), figsize=(8 * len(res), 8), squeeze=False)
+    for ax, (extra, xs, ys, C) in zip(axs[0], res):
+        ax.imshow(C, origin='lower', extent=[xs[0], xs[-1], ys[0], ys[-1]], cmap=ListedColormap(cols), vmin=0, vmax=3)
+        for g in TOW: ax.plot(R * np.cos(np.radians(g)), R * np.sin(np.radians(g)), 'ks', ms=9)
+        ax.add_patch(plt.Rectangle((a.bed[0], a.bed[2]), a.bed[1] - a.bed[0], a.bed[3] - a.bed[2], fill=False, ec='k'))
+        ax.set_xlim(-R - 10, R + 10); ax.set_ylim(-150, R + 25); ax.set_aspect('equal'); ax.grid(lw=.3)
+        ax.set_title(f"ball offset +{extra:g} (delta_radius {R - STACK - extra - E:.1f}): {100 * (C == 0).mean():.1f}% reachable")
+    axs[0][-1].legend(handles=[mp.Patch(color=c, label=n) for c, n in zip(cols, names)], loc='upper right')
+    fig.savefig(a.png, dpi=70, bbox_inches='tight')

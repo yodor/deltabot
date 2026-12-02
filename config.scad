@@ -40,8 +40,11 @@ tower_ext_r_ref          = 193.5;                   //          value the plate 
 frame_grow               = tower_ext_r - tower_ext_r_ref;   // 0 today; >0 = bigger frame
 frame_height             = 680;                     // [m] plate 1 bottom -> plate 3 top
 
-bed_size                 = 235;                     // PRIMARY  square bed, offset to the front
-bed_center_y             = -13;                     // [?] from mesh_origin; mesh x +-100, y -113..87
+bed_size                 = 235;                     // PRIMARY  square bed platform (laser cut, 5 mm)
+// the platform hangs on the side-panel slots with 3 bolts (4 mm holes on the
+// slot circle) and its front edge is flush with the plate front edge
+bed_holes_r              = 111.61;                  // [m] = frame_panel_slot_r today
+bed_center_y             = -3.99;                   // [m] front edge at y -121.49 (plate edge -121.62)
 print_radius             = 160;                     // Klipper (deliberately large)
 
 // ---------------------------------------------------- frame plate (laser) ---
@@ -90,6 +93,7 @@ frame_pass_r             = 35;                      //   @ 30°+60°k
 rail_block_h             = 16;                      // [v] MGN15 rail + block height
 carriage_plate_t         = 7;                       // [m] belt clamp adds 2 more on the outer face
 ball_offset              = 7.375;                   // [m] ball centre from its mounting face
+ball_extra_offset        = 0;                       // PRIMARY  extra standoff toward the centre (planned 11)
 arm_length               = 288.15;                  // PRIMARY [v] ball centre to ball centre
 arm_spacing              = 70;                      // PRIMARY  same on carriage and effector
 effector_joint_offset    = 27.703;                  // PRIMARY  nozzle axis -> effector joint line
@@ -97,7 +101,8 @@ effector_joint_offset    = 27.703;                  // PRIMARY  nozzle axis -> e
 arm_joint_spacing        = arm_spacing;             // effector
 carriage_joint_spacing   = arm_spacing;             // carriage (holes x -45 / +25 today)
 carriage_block_holes     = [25, 20];                // [m] across x along the rail
-carriage_joint_r = tower_ext_r - extrusion / 2 - rail_block_h - carriage_plate_t - ball_offset; // 153.125
+carriage_joint_r = tower_ext_r - extrusion / 2 - rail_block_h - carriage_plate_t - ball_offset
+                   - ball_extra_offset;                                                       // 153.125
 delta_radius_geom        = carriage_joint_r - effector_joint_offset;   // 125.42 from geometry
 delta_radius             = 125.04;                  // [v] Klipper, calibrated
 
