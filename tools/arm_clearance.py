@@ -7,12 +7,14 @@ parallelogram geometry, and reports the closest approach of any arm (6 mm rod wi
 the effector plate (as in config.scad).
 
   python3 tools/arm_clearance.py --box 6.1 -30.9 5.35 26.4 -10.6 44.65
+  python3 tools/arm_clearance.py --stl part1.stl part2.stl
 """
 import argparse
 import numpy as np
 
 p = argparse.ArgumentParser()
-p.add_argument("--box", nargs=6, type=float, required=True, metavar=("X0", "Y0", "Z0", "X1", "Y1", "Z1"))
+p.add_argument("--box", nargs=6, type=float, metavar=("X0", "Y0", "Z0", "X1", "Y1", "Z1"))
+p.add_argument("--stl", nargs="+", help="check real meshes instead of a box (machine frame)")
 p.add_argument("--arm-length", type=float, default=288.15)
 p.add_argument("--spacing", type=float, default=70.0)
 p.add_argument("--effector-offset", type=float, default=27.703)
@@ -27,7 +29,19 @@ p.add_argument("--step", type=float, default=5.0)
 a = p.parse_args()
 
 TOWERS = [210, 330, 90]
-lo, hi = np.array(a.box[:3]), np.array(a.box[3:])
+if a.stl:
+    import trimesh
+    meshes = [trimesh.load(f) for f in a.stl]
+    PTS = np.vstack([np.vstack([m.vertices, m.sample(4000)]) for m in meshes])
+    def clearance(A, u):          # points to the arm segment, minus the arm radius profile
+        tt = np.clip((PTS - A) @ u, 0, REACH)
+        d = np.linalg.norm(PTS - (A + tt[:, None] * u), axis=1)
+        return (d - np.where(tt <= a.cup_len, a.cup_r, a.rod_r)).min()
+else:
+    lo, hi = np.array(a.box[:3]), np.array(a.box[3:])
+    def clearance(A, u):
+        pts = A + t * (u * REACH)
+        return (np.linalg.norm(np.maximum(np.maximum(lo - pts, 0), pts - hi), axis=1) - rad).min()
 REACH = 150.0
 t = np.linspace(0, 1, 600)
 rad = np.where(t * REACH <= a.cup_len, a.cup_r, a.rod_r)   # cup near the effector ball, then rod
@@ -61,8 +75,7 @@ for ex in xs:
                 if h2 <= 0:
                     continue
                 v = np.array([*(jc - je), np.sqrt(h2)])
-                pts = np.array([*je, a.joint_z]) + t * (v / np.linalg.norm(v) * REACH)
-                d = (np.linalg.norm(np.maximum(np.maximum(lo - pts, 0), pts - hi), axis=1) - rad).min()
+                d = clearance(np.array([*je, a.joint_z]), v / np.linalg.norm(v))
                 if d < worst[0]:
                     worst = (d, (tw, side))
         rows.append((ex, ey, worst[0], *worst[1]))

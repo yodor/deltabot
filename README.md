@@ -38,7 +38,9 @@ reference/           original Tinkercad exports, kept for comparison
   effector_group/      hotend mount, extruder housing + lever, NEMA8 holder,
                        fan ducts (fan_duct_ring_original.scad: CC BY-SA 3.0,
                        from the Delta Smart Effector parametric duct)
-tools/               snapshot.sh + snapshot_diff.py: export everything before and
+tools/               bed_study.py: bed size vs frame size vs arm length — fit
+                     between the towers, reachable area, flattest arm;
+                     snapshot.sh + snapshot_diff.py: export everything before and
                      after a change and prove what moved (or that nothing did);
                      compare/overlay scripts used by `make check`;
                      arm_clearance.py: sweeps the six arms over the print disk
