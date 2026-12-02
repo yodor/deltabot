@@ -3,7 +3,7 @@
 
 Blocks: effector outline vs 2020 + MGN15 rail; flattest arm below --min-elev;
 arms (6 mm rod, 12 x 36 cups at both ends) vs the belt strip on each tower
-(radial >= --belt-r, lateral band --belt-lat, full height); carriage floor: the
+(radial >= tower r - --belt-inset, lateral band --belt-lat, full height); carriage floor: the
 carriage cannot go below the belt tensioner (--tensioner-z/-h above plate 2), so
 the arm's vertical drop is limited; arms vs the tensioner housing box; tool head
 (effector plate, extruder stack, ducts — footprints from reference/ STLs, by
@@ -23,7 +23,9 @@ p.add_argument("--tower-r", type=float, default=193.5)
 p.add_argument("--arm-length", type=float, default=288.15)
 p.add_argument("--bed", nargs=4, type=float, default=[-117.5, 117.5, -121.49, 113.51], metavar=("X0", "X1", "Y0", "Y1"))
 p.add_argument("--min-elev", type=float, default=26.2)
-p.add_argument("--belt-r", type=float, default=150.0, help="belt strip inner radius (idler on a radial M3: belt r ~150-157)")
+p.add_argument("--belt-inset", type=float, default=35.0,
+               help="belt inner side, measured inward from the 2020 centre (measured: 45 from the profile back -> 35; "
+                    "belt 3 mm inside the MGN15 carriage face at 26)")
 p.add_argument("--belt-lat", nargs=2, type=float, default=[-6.5, 6.5], help="belt strip lateral band (both runs, +/-5 + belt)")
 p.add_argument("--no-belt", action="store_true")
 p.add_argument("--bed-z", nargs="+", type=float, default=[None], help="bed surface above plate 2 (enables tensioner checks)")
@@ -111,7 +113,7 @@ def classify(extra, bed_z=None):
                         if ((np.hypot(dr, dl) - RAD < 1) & inz).any(): code = max(code, 5)
                     if not a.no_belt:
                         rad, lat = er + t * (rc - er), el + t * (sd * SP / 2 - el)
-                        dr = np.maximum(a.belt_r - rad, 0)
+                        dr = np.maximum(R - a.belt_inset - rad, 0)
                         dl = np.maximum(np.maximum(a.belt_lat[0] - lat, lat - a.belt_lat[1]), 0)
                         near = np.hypot(dr, dl) - RAD < 1
                         if bed_z is not None and d < L:      # belt only exists above the idler
