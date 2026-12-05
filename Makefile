@@ -22,3 +22,12 @@ report:
 	$(OPENSCAD) -o report.echo report.scad && cat report.echo
 
 .PHONY: report
+
+# tensioner v2: printable STLs + check against the reference STLs
+TENSIONER := track slider shelf
+tensioner: $(foreach p,$(TENSIONER),export/tensioner-$(p).stl)
+	python3 tools/tensioner_check.py
+export/tensioner-%.stl: parts/tensioner.scad config.scad
+	$(OPENSCAD) -D 'part="$*"' -o $@ $<
+
+.PHONY: tensioner

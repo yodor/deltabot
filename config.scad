@@ -75,17 +75,59 @@ frame_tower_hole_d       = 8.08;                    // pair of M8 holes (plate c
 frame_tower_hole_x       = 30;
 frame_tower_hole_r       = tower_ext_r - 24.15;     // 169.35
 
-// belt tensioner (bottom of each tower's travel): housing clamps the 2020 sides
-// with 2x M4, the pulley block slides inside, M4 at the bottom sets the tension.
-// Idler: 16T, 3 mm bore, 13 flange, 8.55 long, on a radial M3 shaft (cut bolt),
-// so the belt runs about +/-5 either side of the tower centre; belt inner side
-// 45 from the profile back (r 158.5). Pocket for the block: 24 x 16, walls 2.
+// belt tensioner v2 (bottom of each tower's travel), 3 printed parts:
+//   track  - bolted on the 2020 face with 2x M4 (slotted heads, slides on over the bolts)
+//   slider - wraps the 2020 sides + the track, carries a 5 mm shaft in 2x MR105ZZ,
+//            16T GT2 idler (grub screw) between the walls
+//   shelf  - clamps the 2020 below the track (1x M4 into the slot); the tension M4
+//            sits head-up in a hex pocket in the slider floor, goes down through the
+//            shelf, nut below the shelf pulls the slider down = belt tension
+// Part frame (parts/tensioner.scad): x sideways (0 = tower centre), y = depth from
+// the 2020 face toward the bed, z up from the part bottom.
 // Heights above the top of plate 2.
-tensioner_z              = 113;                     // [m] housing bottom
-tensioner_h              = 45;                      // [m]
-tensioner_depth          = 32;                      // [m] from the extrusion face toward the centre (measured on pulley-holder-housing.stl; was 40 by mistake)
-tensioner_w              = 28;                      // [m] lateral, centred on the tower
-tensioner_inner_r        = tower_ext_r - extrusion / 2 - tensioner_depth;   // 151.5
+tensioner_z              = 113;                     // [?] shelf bottom (v1 housing bottom was 113)
+tensioner_depth          = 31.5;                    // [m] front face, from the 2020 face
+tensioner_w              = 28;                      // [m] over the clamp arms
+tensioner_inner_r        = tower_ext_r - extrusion / 2 - tensioner_depth;   // 152
+
+// --- fits / tolerances (the knobs) ---
+tens_fit_ext             = 0.05;   // [m] per side: arms on the 2020 sides, slider channel on the track
+tens_fit_claw_x          = 0.2;    // [m] slider claw tip to track tongue (sideways)
+tens_fit_claw_y          = 0.2;    // [m] slider claw to track plate back (depth)
+tens_fit_face            = 0;      // [m] slider front wall to track front face
+tens_bearing_d           = 10;     // [m] MR105ZZ pocket (10 x 5 x 4) — add for a looser press
+tens_bearing_depth       = 4.1;    // [m] pocket depth (bearing 4)
+tens_bearing_lip_d       = 8.5;    // [m] stop lip on the outer side of each wall
+tens_hole_m4             = 4.0;    // [m] track + shelf bolts into the 2020 slot
+tens_hole_m4_clear       = 4.2;    // [m] tension bolt through the shelf
+tens_head_slot           = 8;      // [m] M4 head slots (track: 4 deep, open to the ends)
+tens_head_hex_af         = 7.2;    // [m] tension bolt head pocket in the slider floor (M4 head AF 7)
+tens_head_hole_t         = 3;      // [m] floor left under the head pocket (bolt hole Ø tens_hole_m4_clear)
+
+// --- main dimensions ---
+tens_arm_t               = 4;      // [m] clamp arms on the 2020 sides
+tens_arm_back            = 8;      // [m] how far the arms reach back along the 2020
+tens_arm_front           = 7.5;    // [m] arms run to here, then 45°-ish chamfer
+tens_box_w               = 20;     // [m] body width in front of the chamfer
+tens_track_h             = 30;     // [m]
+tens_track_plate_t       = 3.9;    // [m] plate (front of the track)
+tens_track_tongue_w      = 12.8;   // [m] tongue on the 2020 face, behind the plate
+tens_track_bolt_z        = [4, 26];// [m] M4 positions from the track bottom
+tens_slider_h            = 26;     // [m]
+tens_wall_t              = 4.5;    // [m] bearing walls
+tens_wall_gap            = 15;     // [m] between the bearing walls (pulley + spacers)
+tens_shaft_z             = 16;     // [m] shaft centre above the slider bottom
+tens_floor_t             = 6;      // [m] slider floor (centre)
+tens_floor_ch            = 3;      // [m] 45° fillets floor -> walls
+tens_side_t              = 2.5;    // [m] low side walls / gussets
+tens_bolt_y              = 22;     // [m] tension bolt from the 2020 face
+tens_shelf_h             = 20;     // [m]
+tens_shelf_plate_t       = 8;      // [m]
+tens_shelf_bolt_z        = 6;      // [m] M4 into the 2020 slot, above the shelf bottom
+tens_shelf_front_low     = 12;     // [m] block front at the bottom ...
+tens_shelf_front_high    = 16;     // [m] ... and under the plate (sloped front)
+tens_track_tens_gap      = 1;      // [?] slider bottom above the shelf top in the STL assembly
+tensioner_h              = tens_shelf_h + tens_track_tens_gap + tens_track_h;   // 51
 bed_z                    = 25;                      // [m] bed surface above plate 2
 
 // side panel slots (one per edge, between towers)
