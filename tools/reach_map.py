@@ -29,9 +29,9 @@ p.add_argument("--belt-inset", type=float, default=35.0,
 p.add_argument("--belt-lat", nargs=2, type=float, default=[-6.5, 6.5], help="belt strip lateral band (both runs, +/-5 + belt)")
 p.add_argument("--no-belt", action="store_true")
 p.add_argument("--bed-z", nargs="+", type=float, default=[None], help="bed surface above plate 2 (enables tensioner checks)")
-p.add_argument("--tensioner-z", type=float, default=113.0, help="tensioner housing bottom above plate 2")
-p.add_argument("--tensioner-h", type=float, default=45.0)
-p.add_argument("--tensioner-r", type=float, default=151.5, help="housing inner face radius (today: 32 deep)")
+p.add_argument("--tensioner-z", type=float, default=60.0, help="tensioner bottom (shelf) above plate 2")
+p.add_argument("--tensioner-h", type=float, default=51.0, help="shelf + gap + track")
+p.add_argument("--tensioner-r", type=float, default=152.0, help="tensioner front face radius (v2: 31.5 deep)")
 p.add_argument("--tensioner-lat", type=float, default=14.0, help="housing half width")
 p.add_argument("--tensioner-body", nargs=2, type=float, metavar=("FACE_R", "LAT"),
                help="optional stepped housing: wide body (face radius at today's frame, half width) behind a narrow "

@@ -88,7 +88,8 @@ frame_tower_hole_r       = tower_ext_r - 24.15;     // 169.35
 // Part frame (parts/tensioner.scad): x sideways (0 = tower centre), y = depth from
 // the 2020 face toward the bed, z up from the part bottom.
 // Heights above the top of plate 2.
-tensioner_z              = 113;                     // [?] shelf bottom (v1 housing bottom was 113)
+tensioner_z              = 60;                      // [m] shelf bottom (shelf top is 80 above plate 2)
+belt_length              = 1155;                    // [m] GT2 6 mm, per tower (closed length incl. carriage clamp)
 tensioner_depth          = 31.5;                    // [m] front face, from the 2020 face
 tensioner_w              = 28;                      // [m] over the clamp arms
 tensioner_inner_r        = tower_ext_r - extrusion / 2 - tensioner_depth;   // 152
@@ -134,6 +135,16 @@ tens_shelf_front_high    = 16;     // [m] ... and under the plate (sloped front)
 tens_track_tens_gap      = 1;      // [?] slider bottom above the shelf top in the STL assembly
 tensioner_h              = tens_shelf_h + tens_track_tens_gap + tens_track_h;   // 51
 bed_z                    = 25;                      // [m] bed surface above plate 2
+
+// --- measured with GPOLAR (2026-12-12), nozzle Z 15 = effector plate level with the shelf plate ---
+// Effector edge to tensioner front: 0.7-0.8 at R 117 toward A (D 210) and B (D 330);
+// toward C (D 90) contact at R 117, 0.7-0.8 at R 116. All 3 tensioners measure 51.42-51.45
+// front -> 2020 back, so the difference is Klipper's origin, not the parts: delta
+// calibration leaves (0,0) about 0.5 mm toward C (+Y) from the frame centre.
+tens_meas_gap            = 0.75;                    // [m] effector edge -> tensioner front at the R below
+tens_meas_r              = [117, 117, 116];         // [m] A, B, C (Klipper coordinates)
+klipper_origin_dy        = 0.5;                     // [v] Klipper (0,0) minus frame centre, Y (derived from the above)
+safe_r_toward_ab         = 115;                     // [v] keep parts within this toward A/B for Z ~14-58 (2-3 mm margin)
 
 // side panel slots (one per edge, between towers)
 frame_panel_slot_w       = 4;                       // panel material thickness + gap
