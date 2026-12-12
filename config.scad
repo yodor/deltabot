@@ -106,7 +106,7 @@ tens_hole_m4_clear       = 4.2;    // [m] tension bolt through the shelf
 tens_head_slot           = 8;      // [m] M4 head slots (track: 4 deep, open to the ends)
 tens_head_hex_af         = 7.2;    // [m] tension bolt head pocket in the slider floor (M4 head AF 7)
 tens_head_hole_t         = 3;      // [m] floor left under the head pocket (bolt hole Ø tens_hole_m4_clear)
-tens_floor_hole_d        = 2;      // [m] 2 small holes through the slider floor, beside the bolt
+tens_floor_hole_d        = 2;      // [m] belt pin holes through slider floor + shelf plate (push the belt round the idler)
 tens_floor_hole_x        = 7.5;    // [m] ... at +/- this, on the bolt line
 
 // --- main dimensions ---

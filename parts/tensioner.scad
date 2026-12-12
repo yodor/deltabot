@@ -79,7 +79,7 @@ module tensioner_slider() {
         translate([0, tens_bolt_y, -e]) cylinder(d = tens_hole_m4_clear, h = tens_head_hole_t + 2 * e, $fn = 32);
         translate([0, tens_bolt_y, tens_head_hole_t])
             cylinder(d = tens_head_hex_af / cos(30), h = tens_slider_h, $fn = 6);
-        // two small holes through the floor
+        // belt pin holes: push the belt around the idler from below, no disassembly
         for (s = [-1, 1]) translate([s * tens_floor_hole_x, tens_bolt_y, -e])
             cylinder(d = tens_floor_hole_d, h = tens_floor_t + 2 * e, $fn = 16);
     }
@@ -105,6 +105,9 @@ module tensioner_shelf() {
         }
         // tension bolt
         translate([0, tens_bolt_y, zp - 1]) cylinder(d = tens_hole_m4_clear, h = tens_shelf_plate_t + 2, $fn = 32);
+        // belt pin holes, in line with the slider's
+        for (s = [-1, 1]) translate([s * tens_floor_hole_x, tens_bolt_y, zp - 1])
+            cylinder(d = tens_floor_hole_d, h = tens_shelf_plate_t + 2, $fn = 16);
     }
 }
 
